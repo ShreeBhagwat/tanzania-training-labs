@@ -1,0 +1,272 @@
+{
+  "version": 1,
+  "services": [
+    {
+      "id": "birth-certificate",
+      "name": "Birth certificate",
+      "nameSw": "Cheti cha kuzaliwa",
+      "category": "Civil registration",
+      "description": "Register a birth and obtain a birth certificate. Bring the hospital notification card and parents' IDs.",
+      "keywords": [
+        "birth",
+        "born",
+        "baby",
+        "child",
+        "kuzaliwa",
+        "cheti",
+        "mtoto"
+      ],
+      "documents": [
+        "Hospital birth notification",
+        "Parent ID copies"
+      ]
+    },
+    {
+      "id": "death-certificate",
+      "name": "Death certificate",
+      "nameSw": "Cheti cha kifo",
+      "category": "Civil registration",
+      "description": "Register a death and obtain a death certificate for family matters and estates.",
+      "keywords": [
+        "death",
+        "died",
+        "deceased",
+        "funeral",
+        "kifo",
+        "msiba"
+      ],
+      "documents": [
+        "Medical death notification",
+        "Informant ID"
+      ]
+    },
+    {
+      "id": "national-id",
+      "name": "National ID registration",
+      "nameSw": "Usajili wa kitambulisho cha taifa",
+      "category": "Identity",
+      "description": "Register for a national identity number and card (NIDA-style). Visit the district registration office.",
+      "keywords": [
+        "nida",
+        "national id",
+        "identity",
+        "kitambulisho",
+        "id card"
+      ],
+      "documents": [
+        "Birth certificate",
+        "Letter from local leader"
+      ]
+    },
+    {
+      "id": "business-licence",
+      "name": "Business licence",
+      "nameSw": "Leseni ya biashara",
+      "category": "Business",
+      "description": "Apply for or renew a business licence at the district or municipal council.",
+      "keywords": [
+        "business",
+        "shop",
+        "trade",
+        "licence",
+        "license",
+        "biashara",
+        "leseni",
+        "duka"
+      ],
+      "documents": [
+        "Tax registration certificate",
+        "Lease agreement",
+        "ID copy"
+      ]
+    },
+    {
+      "id": "tax-registration",
+      "name": "Taxpayer registration",
+      "nameSw": "Usajili wa mlipakodi",
+      "category": "Business",
+      "description": "Register for a taxpayer identification number needed for business and vehicle services.",
+      "keywords": [
+        "tax",
+        "tin",
+        "taxpayer",
+        "kodi",
+        "mlipakodi"
+      ],
+      "documents": [
+        "National ID",
+        "Passport photo"
+      ]
+    },
+    {
+      "id": "water-connection",
+      "name": "New water connection",
+      "nameSw": "Kuunganishiwa maji",
+      "category": "Utilities",
+      "description": "Apply for a new household water connection from the local water utility.",
+      "keywords": [
+        "water",
+        "tap",
+        "pipe",
+        "connection",
+        "maji",
+        "bomba"
+      ],
+      "documents": [
+        "Plot ownership or lease",
+        "ID copy",
+        "Site sketch"
+      ]
+    },
+    {
+      "id": "water-leak-report",
+      "name": "Report a water leak or outage",
+      "nameSw": "Ripoti uvujaji au kukatika kwa maji",
+      "category": "Utilities",
+      "description": "Report a burst pipe, leak or no-water situation so a crew can be dispatched.",
+      "keywords": [
+        "leak",
+        "burst",
+        "outage",
+        "no water",
+        "uvujaji",
+        "kuvuja",
+        "hakuna maji"
+      ],
+      "documents": []
+    },
+    {
+      "id": "driving-licence-renewal",
+      "name": "Driving licence renewal",
+      "nameSw": "Kuhuisha leseni ya udereva",
+      "category": "Transport",
+      "description": "Renew an expiring driving licence. Bring the old licence and pay the renewal fee.",
+      "keywords": [
+        "driving",
+        "driver",
+        "drive",
+        "udereva",
+        "dereva",
+        "renew",
+        "renewal"
+      ],
+      "documents": [
+        "Old driving licence",
+        "Taxpayer number"
+      ]
+    },
+    {
+      "id": "vehicle-registration",
+      "name": "Vehicle registration",
+      "nameSw": "Usajili wa gari",
+      "category": "Transport",
+      "description": "Register a newly imported or purchased vehicle or motorcycle.",
+      "keywords": [
+        "vehicle",
+        "car",
+        "motorcycle",
+        "bodaboda",
+        "gari",
+        "pikipiki",
+        "plate"
+      ],
+      "documents": [
+        "Proof of purchase",
+        "Import documents",
+        "Taxpayer number"
+      ]
+    },
+    {
+      "id": "land-title",
+      "name": "Land title application",
+      "nameSw": "Hati miliki ya ardhi",
+      "category": "Land",
+      "description": "Apply for a certificate of right of occupancy for a surveyed plot.",
+      "keywords": [
+        "land",
+        "plot",
+        "title",
+        "ardhi",
+        "kiwanja",
+        "hati"
+      ],
+      "documents": [
+        "Survey plan",
+        "Sale agreement",
+        "ID copy"
+      ]
+    },
+    {
+      "id": "building-permit",
+      "name": "Building permit",
+      "nameSw": "Kibali cha ujenzi",
+      "category": "Land",
+      "description": "Get approval of building plans before construction starts.",
+      "keywords": [
+        "building",
+        "construction",
+        "build",
+        "house",
+        "permit",
+        "ujenzi",
+        "kibali",
+        "nyumba"
+      ],
+      "documents": [
+        "Architectural drawings",
+        "Land title"
+      ]
+    },
+    {
+      "id": "health-insurance",
+      "name": "Community health insurance enrolment",
+      "nameSw": "Kujiunga na bima ya afya ya jamii",
+      "category": "Health",
+      "description": "Enrol a household in the community health insurance scheme.",
+      "keywords": [
+        "health",
+        "insurance",
+        "hospital",
+        "clinic",
+        "bima",
+        "afya"
+      ],
+      "documents": [
+        "Household member list",
+        "ID copy"
+      ]
+    },
+    {
+      "id": "water-bill",
+      "name": "Water bill enquiry or dispute",
+      "nameSw": "Malalamiko ya bili ya maji",
+      "category": "Water",
+      "description": "Ask about a water bill, report a wrong meter reading or dispute a charge.",
+      "keywords": [
+        "water bill",
+        "bili ya maji",
+        "bill",
+        "meter",
+        "bili",
+        "mita",
+        "overcharged"
+      ],
+      "documents": []
+    },
+    {
+      "id": "marriage-certificate",
+      "name": "Marriage certificate",
+      "nameSw": "Cheti cha ndoa",
+      "category": "Civil registration",
+      "description": "Register a marriage and obtain a marriage certificate.",
+      "keywords": [
+        "marriage",
+        "married",
+        "wedding",
+        "ndoa",
+        "harusi"
+      ],
+      "documents": []
+    }
+  ]
+}

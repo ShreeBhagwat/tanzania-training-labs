@@ -1,0 +1,73 @@
+# Telemetry lab infrastructure: PostgreSQL 16 + Grafana (versions PINNED - never use :latest in a lab
+# or in production; tomorrow's :latest may behave differently from today's).
+#
+#   docker compose up -d          start
+#   docker compose ps             status
+#   docker compose down           stop (data kept in volumes)
+#   docker compose down -v        stop AND delete data (schema.sql runs again on next start)
+#
+# Host ports can be changed if something else already uses them:
+#   PG_PORT=5434 GRAFANA_PORT=3002 docker compose up -d
+name: telemetry-lab
+
+services:
+  postgres:
+    image: postgres:16.6-alpine
+    container_name: telemetry-lab-postgres
+    environment:
+      POSTGRES_DB: telemetry
+      POSTGRES_USER: telemetry
+      POSTGRES_PASSWORD: telemetry          # TRAINING ONLY
+      TZ: UTC
+    ports:
+      - "${PG_PORT:-5432}:5432"
+    volumes:
+      # Every *.sql in /docker-entrypoint-initdb.d runs ONCE, on the first start with an empty volume.
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./db/views.sql:/docker-entrypoint-initdb.d/02-views.sql:ro
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U telemetry -d telemetry"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    container_name: telemetry-lab-grafana
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin     # TRAINING ONLY - Grafana asks you to change it at first login
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"   # works offline
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/telemetry-lab.json
+    ports:
+      - "${GRAFANA_PORT:-3001}:3000"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    restart: unless-stopped
+
+  # Web UI to browse the SQL tables: http://localhost:8081
+  # System PostgreSQL, server "postgres", user/password/db "telemetry" (TRAINING ONLY)
+  adminer:
+    image: adminer:4.8.1
+    container_name: telemetry-lab-adminer
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ADMINER_DEFAULT_SERVER: postgres
+    ports:
+      - "${ADMINER_PORT:-8081}:8080"
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  grafana-data:

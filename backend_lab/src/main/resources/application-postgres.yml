@@ -1,0 +1,12 @@
+# PostgreSQL profile - start the database first:  docker compose up -d
+# then:  ./gradlew bootRun --args='--spring.profiles.active=postgres'
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/telemetry}
+    username: ${DB_USER:telemetry}
+    password: ${DB_PASSWORD:telemetry}   # training default, matches docker-compose.yml
+  jpa:
+    hibernate:
+      # The schema is owned by db/schema.sql (run by the Postgres container on first start).
+      # "validate" makes the app refuse to start if the entities and the tables disagree.
+      ddl-auto: validate

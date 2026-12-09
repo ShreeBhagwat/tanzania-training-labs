@@ -1,0 +1,19 @@
+# Provisioned data source: created automatically when Grafana starts (no clicking in the UI).
+apiVersion: 1
+datasources:
+  - name: TelemetryPostgres
+    uid: telemetry-pg
+    type: grafana-postgresql-datasource
+    access: proxy
+    url: postgres:5432            # service name inside the compose network, NOT localhost
+    user: grafana_reader          # read-only role created in db/schema.sql
+    isDefault: true
+    editable: false
+    jsonData:
+      database: telemetry
+      sslmode: disable            # TRAINING ONLY - use require/verify-full over real networks
+      postgresVersion: 1600
+      timescaledb: false
+      maxOpenConns: 5
+    secureJsonData:
+      password: grafana_reader

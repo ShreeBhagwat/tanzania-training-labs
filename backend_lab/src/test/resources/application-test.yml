@@ -1,0 +1,10 @@
+# Tests: no simulator, no background schedulers - tests drive time with MutableClock.
+sim:
+  enabled: false
+app:
+  scheduling:
+    enabled: false
+logging:
+  level:
+    root: WARN
+    tz.training.telemetry: WARN

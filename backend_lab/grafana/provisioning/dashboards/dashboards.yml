@@ -1,0 +1,11 @@
+# Dashboard provider: Grafana loads every *.json in this folder at start-up ("dashboards as code").
+apiVersion: 1
+providers:
+  - name: telemetry-lab
+    folder: Telemetry Lab
+    type: file
+    disableDeletion: true
+    allowUiUpdates: false         # edit the JSON file, not the UI - so changes are in version control
+    updateIntervalSeconds: 30
+    options:
+      path: /var/lib/grafana/dashboards
